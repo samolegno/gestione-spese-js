@@ -1,4 +1,5 @@
 "use strict"
+const input = require("prompt-sync")();
 
 /**
  * Elenco delle spese
@@ -120,17 +121,3 @@ function spesaMaggiore() {
 
     return max;
 }
-
-/* ESEMPIO DI UTILIZZO */
-
-aggiungiSpesa("Spesa supermercato", 45, "Alimentari", "2026-04-10");
-aggiungiSpesa("Benzina", 60, "Trasporti", "2026-04-15");
-aggiungiSpesa("Cinema", 12, "Svago", "2026-04-20");
-
-modificaSpesa(2, "Benzina auto", 65, "Trasporti");
-
-mostraSpese();
-console.log("Totale complessivo:", totaleSpese());
-console.log("Totale per categoria:", totalePerCategoria());
-console.log("Report mensile 2026-04:", reportMensile("2026-04"));
-console.log("Spesa maggiore:", spesaMaggiore());
