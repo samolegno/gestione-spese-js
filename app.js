@@ -1,96 +1,69 @@
-"use strict"
-const input = require("prompt-sync")();
-
-/**
- * Elenco delle spese
- * @type {Array<{id:number, descrizione:string, importo:number, categoria:string, data:string}>}
- */
 let spese = [];
 
-/**
- * Aggiunge una nuova spesa
- * @param {string} descrizione
- * @param {number} importo
- * @param {string} categoria
- * @param {string} data
- */
-function aggiungiSpesa(descrizione, importo, categoria, data) {
-    let id = spese.length + 1;
+document.getElementById("aggiungi").addEventListener("click", function () {
+    let spesa = {
+        id: spese.length + 1,
+        descrizione: document.getElementById("descrizione").value,
+        importo: Number(document.getElementById("importo").value),
+        categoria: document.getElementById("categoria").value,
+        data: document.getElementById("data").value
+    };
 
-    spese.push({
-        id: id,
-        descrizione: descrizione,
-        importo: importo,
-        categoria: categoria,
-        data: data
-    });
-}
+    spese.push(spesa);
+    document.getElementById("testo").textContent = "Spesa aggiunta";
+    document.getElementById("output").textContent = JSON.stringify(spese, null, 2);
+});
 
-/**
- * Modifica una spesa tramite id
- * @param {number} id
- * @param {string} nuovaDescrizione
- * @param {number} nuovoImporto
- * @param {string} nuovaCategoria
- */
-function modificaSpesa(id, nuovaDescrizione, nuovoImporto, nuovaCategoria) {
+document.getElementById("modifica").addEventListener("click", function () {
+    let id = Number(document.getElementById("idModifica").value);
+
     for (let i = 0; i < spese.length; i++) {
         if (spese[i].id === id) {
-            spese[i].descrizione = nuovaDescrizione;
-            spese[i].importo = nuovoImporto;
-            spese[i].categoria = nuovaCategoria;
+            spese[i].descrizione = document.getElementById("nuovaDescrizione").value;
+            spese[i].importo = Number(document.getElementById("nuovoImporto").value);
+            spese[i].categoria = document.getElementById("nuovaCategoria").value;
         }
     }
-}
 
-/**
- * Mostra tutte le spese
- */
-function mostraSpese() {
-    console.log("ELENCO SPESE:");
-    console.log(spese);
-}
+    document.getElementById("testo").textContent = "Spesa modificata";
+    document.getElementById("output").textContent = JSON.stringify(spese, null, 2);
+});
 
-/**
- * Calcola il totale complessivo
- * @returns {number}
- */
-function totaleSpese() {
+document.getElementById("mostra").addEventListener("click", function () {
+    document.getElementById("testo").textContent = "Elenco spese";
+    document.getElementById("output").textContent = JSON.stringify(spese, null, 2);
+});
+
+document.getElementById("totale").addEventListener("click", function () {
     let totale = 0;
 
     for (let i = 0; i < spese.length; i++) {
         totale = totale + spese[i].importo;
     }
 
-    return totale;
-}
+    document.getElementById("testo").textContent = "Totale";
+    document.getElementById("output").textContent = totale;
+});
 
-/**
- * Calcola il totale per categoria
- * @returns {Object}
- */
-function totalePerCategoria() {
+document.getElementById("categorie").addEventListener("click", function () {
     let totali = {};
 
     for (let i = 0; i < spese.length; i++) {
-        let categoria = spese[i].categoria;
+        let c = spese[i].categoria;
 
-        if (!totali[categoria]) {
-            totali[categoria] = 0;
+        if (!totali[c]) {
+            totali[c] = 0;
         }
 
-        totali[categoria] = totali[categoria] + spese[i].importo;
+        totali[c] = totali[c] + spese[i].importo;
     }
 
-    return totali;
-}
+    document.getElementById("testo").textContent = "Totale per categoria";
+    document.getElementById("output").textContent = JSON.stringify(totali, null, 2);
+});
 
-/**
- * Restituisce le spese di un certo mese
- * @param {string} mese formato YYYY-MM
- * @returns {Array}
- */
-function reportMensile(mese) {
+document.getElementById("report").addEventListener("click", function () {
+    let mese = document.getElementById("mese").value;
     let risultato = [];
 
     for (let i = 0; i < spese.length; i++) {
@@ -99,16 +72,15 @@ function reportMensile(mese) {
         }
     }
 
-    return risultato;
-}
+    document.getElementById("testo").textContent = "Report mensile";
+    document.getElementById("output").textContent = JSON.stringify(risultato, null, 2);
+});
 
-/**
- * Trova la spesa con importo più alto
- * @returns {Object|null}
- */
-function spesaMaggiore() {
+document.getElementById("massima").addEventListener("click", function () {
     if (spese.length === 0) {
-        return null;
+        document.getElementById("testo").textContent = "Nessuna spesa";
+        document.getElementById("output").textContent = "";
+        return;
     }
 
     let max = spese[0];
@@ -119,5 +91,6 @@ function spesaMaggiore() {
         }
     }
 
-    return max;
-}
+    document.getElementById("testo").textContent = "Spesa maggiore";
+    document.getElementById("output").textContent = JSON.stringify(max, null, 2);
+});
